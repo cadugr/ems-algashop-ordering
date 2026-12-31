@@ -3,16 +3,27 @@ package com.cadugr.algashop.ordering;
 import com.cadugr.algashop.ordering.domain.entity.Customer;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.UUID;
 
-public class CustomerTest {
+class CustomerTest {
 
     @Test
-    public void TestingCustomer() {
-        Customer customer = new Customer(); //Problema: instanciar um Customer sem dados não é correto.
-        customer.setId(UUID.randomUUID()); //Problema: todas as propriedades são mutáveis. Ex: faz sentido alterar o identificador do Customer?
-        customer.setFullName("John Doe");
-        customer.setDocument("1234");
-        customer.setLoyaltyPoints(10);
+    void TestingCustomer() {
+        Customer customer = new Customer(
+                UUID.randomUUID(),
+                "John Doe",
+                LocalDate.of(1991, 7, 5),
+                "jhon.doe@email.com",
+                "478-256-2504",
+                "255-08-0578",
+                true,
+                OffsetDateTime.now()
+        );
+
+        customer.addLoyaltyPoints(10);
+
+
     }
 }
