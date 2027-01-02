@@ -23,6 +23,6 @@ public record Address(
         FieldValidations.requiresNonBlank(neighborhood);
         FieldValidations.requiresNonBlank(city);
         FieldValidations.requiresNonBlank(state);
-        Objects.requireNonNull(street);
+        Objects.requireNonNull(zipCode);
     }
 }
