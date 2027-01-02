@@ -4,6 +4,7 @@ import com.cadugr.algashop.ordering.domain.exception.CustomerArchivedException;
 import com.cadugr.algashop.ordering.domain.valueobject.*;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -23,20 +24,41 @@ public class Customer {
     private LoyaltyPoints loyaltyPoints;
     private Address address;
 
-    public Customer(CustomerId id, FullName fullName, BirthDate birthDate, Email email,
-                    Phone phone, Document document, Boolean promotionNotificationsAllowed,
-                    OffsetDateTime registeredAt, Address address) {
-        this.setId(id);
-        this.setFullName(fullName);
-        this.setBirthDate(birthDate);
-        this.setEmail(email);
-        this.setPhone(phone);
-        this.setDocument(document);
-        this.setPromotionNotificationsAllowed(promotionNotificationsAllowed);
-        this.setRegisteredAt(registeredAt);
-        this.setArchived(false);
-        this.setLoyaltyPoints(new LoyaltyPoints());
-        this.setAddress(address);
+    public static Customer brandNew(FullName fullName, BirthDate birthDate, Email email,
+                                    Phone phone, Document document, Boolean promotionNotificationsAllowed,
+                                    Address address) {
+        return new Customer(new CustomerId(),
+                fullName,
+                birthDate,
+                email,
+                phone,
+                document,
+                promotionNotificationsAllowed,
+                false,
+                OffsetDateTime.now(ZoneId.systemDefault()),
+                null,
+                LoyaltyPoints.ZERO,
+                address
+                );
+    }
+
+    public static Customer existing (CustomerId id, FullName fullName, BirthDate birthDate, Email email, Phone phone,
+                                     Document document, Boolean promotionNotificationsAllowed, Boolean archived,
+                                     OffsetDateTime registeredAt, OffsetDateTime archivedAt, LoyaltyPoints loyaltyPoints, Address address) {
+        return new Customer(
+                id,
+                fullName,
+                birthDate,
+                email,
+                phone,
+                document,
+                promotionNotificationsAllowed,
+                archived,
+                registeredAt,
+                archivedAt,
+                loyaltyPoints,
+                address
+        );
     }
 
     public Customer(CustomerId id, FullName fullName, BirthDate birthDate, Email email, Phone phone,
@@ -64,7 +86,7 @@ public class Customer {
     public void archive() {
         verifyIfChangeable();
         this.setArchived(true);
-        this.setArchivedAt(OffsetDateTime.now());
+        this.setArchivedAt(OffsetDateTime.now(ZoneId.systemDefault()));
         this.setFullName(new FullName("Anonymous", "Anonymous"));
         this.setPhone(new Phone("000-000-0000"));
         this.setDocument(new Document("000-00-0000"));
@@ -215,7 +237,7 @@ public class Customer {
     }
 
     private void verifyIfChangeable() {
-        if(this.isArchived()) {
+        if(Boolean.TRUE.equals(this.isArchived())) {
             throw new CustomerArchivedException();
         }
     }

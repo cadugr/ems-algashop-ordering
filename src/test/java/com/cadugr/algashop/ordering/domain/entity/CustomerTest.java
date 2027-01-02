@@ -17,15 +17,13 @@ class CustomerTest {
 
         Assertions.assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> {
-                    new Customer(
-                            new CustomerId(),
+                    Customer.brandNew(
                             new FullName("John", "Doe"),
                             new BirthDate(LocalDate.of(1991, 7, 5)),
                             new Email("invalid"),
                             new Phone("478-256-2504"),
                             new Document("255-08-0578"),
                             false,
-                            OffsetDateTime.now(),
                             Address.builder()
                                     .street("Bourbon Street")
                                     .number("1134")
@@ -42,15 +40,13 @@ class CustomerTest {
     @Test
     void given_invalidEmail_whenTryUpdatedCustomerEmail_shouldGenerateException() {
 
-        Customer customer = new Customer(
-                new CustomerId(),
+        Customer customer = Customer.brandNew(
                 new FullName("John", "Doe"),
                 new BirthDate(LocalDate.of(1991, 7, 5)),
                 new Email("john.doe@gmail.com"),
                 new Phone("478-256-2504"),
                 new Document("255-08-0578"),
                 false,
-                OffsetDateTime.now(),
                 Address.builder()
                         .street("Bourbon Street")
                         .number("1134")
@@ -70,15 +66,13 @@ class CustomerTest {
 
     @Test
     void given_unarchivedCustomer_whenArchive_shouldAnonymize() {
-        Customer customer = new Customer(
-                new CustomerId(),
+        Customer customer = Customer.brandNew(
                 new FullName("John", "Doe"),
                 new BirthDate(LocalDate.of(1991, 7, 5)),
                 new Email("john.doe@gmail.com"),
                 new Phone("478-256-2504"),
                 new Document("255-08-0578"),
                 false,
-                OffsetDateTime.now(),
                 Address.builder()
                         .street("Bourbon Street")
                         .number("1134")
@@ -115,7 +109,7 @@ class CustomerTest {
 
     @Test
     void given_archivedCustomer_whenTryToUpdate_shouldGenerateException() {
-        Customer customer = new Customer(
+        Customer customer = Customer.existing(
                 new CustomerId(),
                 new FullName("Anonymous", "Anonymous"),
                 null,
@@ -163,15 +157,13 @@ class CustomerTest {
 
     @Test
     void given_brandNewCustomer_whenAddLoyaltyPoints_shouldSumPoints() {
-        Customer customer = new Customer(
-                new CustomerId(),
+        Customer customer = Customer.brandNew(
                 new FullName("John", "Doe"),
                 new BirthDate(LocalDate.of(1991, 7, 5)),
                 new Email("john.doe@gmail.com"),
                 new Phone("478-256-2504"),
                 new Document("255-08-0578"),
                 false,
-                OffsetDateTime.now(),
                 Address.builder()
                         .street("Bourbon Street")
                         .number("1134")
@@ -192,15 +184,13 @@ class CustomerTest {
 
     @Test
     void given_brandNewCustomer_whenAddInvalidLoyaltyPoints_shouldGenerateException() {
-        Customer customer = new Customer(
-                new CustomerId(),
+        Customer customer = Customer.brandNew(
                 new FullName("John", "Doe"),
                 new BirthDate(LocalDate.of(1991, 7, 5)),
                 new Email("john.doe@gmail.com"),
                 new Phone("478-256-2504"),
                 new Document("255-08-0578"),
                 false,
-                OffsetDateTime.now(),
                 Address.builder()
                         .street("Bourbon Street")
                         .number("1134")
@@ -222,18 +212,14 @@ class CustomerTest {
 
     @Test
     void given_validData_whenCreateCustomer_shouldKeepValueObjects() {
-        CustomerId customerId = new CustomerId();
-        OffsetDateTime registeredAt = OffsetDateTime.now();
 
-        Customer customer = new Customer(
-                customerId,
+        Customer customer = Customer.brandNew(
                 new FullName("John", "Doe"),
                 new BirthDate(LocalDate.of(1991, 7, 5)),
                 new Email("john.doe@gmail.com"),
                 new Phone("478-256-2504"),
                 new Document("255-08-0578"),
                 true,
-                registeredAt,
                 Address.builder()
                         .street("Bourbon Street")
                         .number("1134")
@@ -246,7 +232,7 @@ class CustomerTest {
         );
 
         Assertions.assertWith(customer,
-                c -> assertThat(c.id()).isEqualTo(customerId),
+                c -> assertThat(c.id()).isEqualTo(customer.id()),
                 c -> assertThat(c.fullName()).isEqualTo(new FullName("John", "Doe")),
                 c -> assertThat(c.birthDate()).isEqualTo(new BirthDate(LocalDate.of(1991, 7, 5))),
                 c -> assertThat(c.email()).isEqualTo(new Email("john.doe@gmail.com")),
@@ -254,7 +240,7 @@ class CustomerTest {
                 c -> assertThat(c.document()).isEqualTo(new Document("255-08-0578")),
                 c -> assertThat(c.isPromotionNotificationsAllowed()).isTrue(),
                 c -> assertThat(c.isArchived()).isFalse(),
-                c -> assertThat(c.registeredAt()).isEqualTo(registeredAt),
+                c -> assertThat(c.registeredAt()).isEqualTo(customer.registeredAt()),
                 c -> assertThat(c.archivedAt()).isNull(),
                 c -> assertThat(c.loyaltyPoints()).isEqualTo(new LoyaltyPoints(0))
         );
@@ -262,15 +248,13 @@ class CustomerTest {
 
     @Test
     void given_unarchivedCustomer_whenChangeData_shouldUpdateValueObjects() {
-        Customer customer = new Customer(
-                new CustomerId(),
+        Customer customer = Customer.brandNew(
                 new FullName("John", "Doe"),
                 new BirthDate(LocalDate.of(1991, 7, 5)),
                 new Email("john.doe@gmail.com"),
                 new Phone("478-256-2504"),
                 new Document("255-08-0578"),
                 false,
-                OffsetDateTime.now(),
                 Address.builder()
                         .street("Bourbon Street")
                         .number("1134")
@@ -295,15 +279,13 @@ class CustomerTest {
 
     @Test
     void given_unarchivedCustomer_whenTryChangeToNull_shouldGenerateException() {
-        Customer customer = new Customer(
-                new CustomerId(),
+        Customer customer = Customer.brandNew(
                 new FullName("John", "Doe"),
                 new BirthDate(LocalDate.of(1991, 7, 5)),
                 new Email("john.doe@gmail.com"),
                 new Phone("478-256-2504"),
                 new Document("255-08-0578"),
                 false,
-                OffsetDateTime.now(),
                 Address.builder()
                         .street("Bourbon Street")
                         .number("1134")
