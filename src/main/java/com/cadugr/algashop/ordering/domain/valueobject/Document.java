@@ -1,0 +1,20 @@
+package com.cadugr.algashop.ordering.domain.valueobject;
+
+import java.util.Objects;
+
+import static com.cadugr.algashop.ordering.domain.exception.ErrorMessages.VALIDATION_ERROR_DOCUMENT_IS_BLANK;
+
+public record Document(String value) {
+
+    public Document  {
+        Objects.requireNonNull(value);
+        if(value.isBlank()) {
+            throw new IllegalArgumentException(VALIDATION_ERROR_DOCUMENT_IS_BLANK);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return value;
+    }
+}
