@@ -7,8 +7,10 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.time.temporal.ChronoUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 
 class CustomerTest {
 
@@ -232,7 +234,7 @@ class CustomerTest {
         );
 
         Assertions.assertWith(customer,
-                c -> assertThat(c.id()).isEqualTo(customer.id()),
+                c -> assertThat(c.id()).isNotNull(),
                 c -> assertThat(c.fullName()).isEqualTo(new FullName("John", "Doe")),
                 c -> assertThat(c.birthDate()).isEqualTo(new BirthDate(LocalDate.of(1991, 7, 5))),
                 c -> assertThat(c.email()).isEqualTo(new Email("john.doe@gmail.com")),
@@ -240,7 +242,7 @@ class CustomerTest {
                 c -> assertThat(c.document()).isEqualTo(new Document("255-08-0578")),
                 c -> assertThat(c.isPromotionNotificationsAllowed()).isTrue(),
                 c -> assertThat(c.isArchived()).isFalse(),
-                c -> assertThat(c.registeredAt()).isEqualTo(customer.registeredAt()),
+                c -> assertThat(c.registeredAt()).isCloseTo(OffsetDateTime.now(), within(5, ChronoUnit.SECONDS)),
                 c -> assertThat(c.archivedAt()).isNull(),
                 c -> assertThat(c.loyaltyPoints()).isEqualTo(new LoyaltyPoints(0))
         );
